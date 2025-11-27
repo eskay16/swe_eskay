@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import corsOptions from './cors/cors.js';
 import cors from "cors"
 import mongoose from 'mongoose';
+import adminRoutes from './Routes/adminRoutes.js';
 
 const app = express();
 
@@ -16,7 +17,7 @@ app.use(cookieParser())
 app.use(cors(corsOptions))
 
 app.use('/user', userRoutes);
-
+app.use('/admin', adminRoutes);
 app.listen(portNum, async (err) => {
   if (err) {
     console.log("Unable to listen: ", err.message);
