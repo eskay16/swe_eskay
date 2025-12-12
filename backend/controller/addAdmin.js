@@ -1,25 +1,22 @@
 import { Admin } from "../model/admin.js";
+import { errorHandler, isConnectionToDbLost, logger } from "../utils.js";
 
 export const Addadmin = async (req, res) => {
-    try {
-         const newAdmin = await Admin.create({
-    email: makeid(9)+ "@gmail.com",
-    password: makeid(7) 
-  });
-    newAdmin.save();
+  const ROUTE = "admin/get-admin"
+  logger(req.method, "", ROUTE)
+  try {
+    if (isConnectionToDbLost(req, res, ROUTE)) return;
 
-    if(newAdmin['_id']){
-        return res.status(200).json({message: "Admin successfully added"});
-    }
+    await Admin.create({
+      email: makeid(9) + "@gmail.com",
+      password: makeid(7)
+    });
 
-     res.status(500).json({ message: "Failure to add user." });
-        
-    } catch (err) {
-        console.log("=>addAdmin path: ", err.message);
-    res.status(500).json({ message: "something wrong" })
-    }
- 
+    return res.status(200).json({ message: "Admin successfully added" });
 
+  } catch (err) {
+    errorHandler(req, res, err, ROUTE)
+  }
 };
 
 function makeid(length) {

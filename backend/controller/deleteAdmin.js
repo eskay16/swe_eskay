@@ -1,20 +1,19 @@
 import { Admin } from "../model/admin.js";
+import { errorHandler, isQueryFailed } from "../utils.js";
 
 export const deleteAdmin = async (req, res) => {
+  const ROUTE = "admin/delete-admin"
   try {
     const { email } = req.body;
+    if (isConnectionToDbLost(req, res, ROUTE)) return;
 
     const deletionAck = await Admin.deleteOne({ email: email })
 
-    if (deletionAck['acknowledged']) {
-      res.status(200).json(deletionAck)
-      return
-    }
+    if (!deletionAck['acknowledged']) throw new Error("Failed deletion of admin");
 
-    res.status(500).json({ message: "Failure to delete user." })
+    res.status(200).json(deletionAck)
 
   } catch (err) {
-    console.log("=>deleteUser path: ", err.message);
-    res.status(500).json({ message: "something wrong" })
+    errorHandler(req, res, err, ROUTE)
   }
 }
