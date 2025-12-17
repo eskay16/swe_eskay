@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt"
 import { Admin } from "../model/admin.js";
-import { errorHandler } from "../utils.js";
+import { errorHandler, isConnectionToDbLost } from "../utils.js";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 
@@ -19,7 +19,7 @@ export const loginAdmin = async (req, res) => {
       return res.status(404).json({ message: "Admin not found" });
     }
 
-    const doesPasswordMatch = bcrypt.compare(password, adminUser.password)
+    const doesPasswordMatch = await bcrypt.compare(password, adminUser.password)
 
     if (!doesPasswordMatch) throw new Error("Incorrect email or passowrd");
 
@@ -35,6 +35,6 @@ export const loginAdmin = async (req, res) => {
     ).json({ message: "Welcome ", success: true });
 
   } catch (err) {
-    errorHandler(req, rs, err, ROUTE)
+    errorHandler(req, res, err, ROUTE)
   }
 }

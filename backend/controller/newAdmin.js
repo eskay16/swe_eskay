@@ -1,5 +1,6 @@
 import { Admin } from "../model/admin.js";
 import bcrypt from "bcrypt"
+import { isConnectionToDbLost, logger } from "../utils.js";
 
 export const NewAdmin = async (req, res) => {
   const ROUTE = "admin/new-admin"

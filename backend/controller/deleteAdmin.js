@@ -1,5 +1,5 @@
 import { Admin } from "../model/admin.js";
-import { errorHandler, isQueryFailed } from "../utils.js";
+import { errorHandler, isConnectionToDbLost } from "../utils.js";
 
 export const deleteAdmin = async (req, res) => {
   const ROUTE = "admin/delete-admin"

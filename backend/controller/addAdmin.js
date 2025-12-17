@@ -1,4 +1,5 @@
 import { Admin } from "../model/admin.js";
+import bcrypt from 'bcrypt';
 import { errorHandler, isConnectionToDbLost, logger } from "../utils.js";
 
 export const Addadmin = async (req, res) => {
@@ -7,9 +8,16 @@ export const Addadmin = async (req, res) => {
   try {
     if (isConnectionToDbLost(req, res, ROUTE)) return;
 
+    const email =  makeid(9) + "@gmail.com";
+    const passowrd = makeid(7);
+    console.log(email, passowrd);
+
+    const salt = await bcrypt.genSalt();
+    const hashedpassword = await bcrypt.hash(passowrd, salt);
+
     await Admin.create({
-      email: makeid(9) + "@gmail.com",
-      password: makeid(7)
+      email: email,
+      password: hashedpassword 
     });
 
     return res.status(200).json({ message: "Admin successfully added" });
@@ -29,4 +37,4 @@ function makeid(length) {
   return result;
 }
 
-console.log(makeid(5));
+ 
